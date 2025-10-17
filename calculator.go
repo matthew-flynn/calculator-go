@@ -8,8 +8,6 @@ import (
 	"strings"
 )
 
-type arithmetic func([]float64) float64
-
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -17,6 +15,7 @@ func main() {
 	fmt.Println("Choose an operation:")
 	fmt.Println("1. Add")
 	fmt.Println("2. Subtract")
+	fmt.Println("3. Multiply")
 
 	if scanner.Scan() {
 		input := scanner.Text()
@@ -26,11 +25,13 @@ func main() {
 			return
 		}
 
-		switch {
-		case num == 1:
+		switch num {
+		case 1:
 			scan(scanner, add)
-		case num == 2:
+		case 2:
 			scan(scanner, subtract)
+		case 3:
+			scan(scanner, multiply)
 		}
 	}
 
@@ -57,7 +58,7 @@ func parseInputAsFloats(input string) []float64 {
 	return numArray
 }
 
-func scan(scanner *bufio.Scanner, fn arithmetic) {
+func scan(scanner *bufio.Scanner, fn func([]float64) float64) {
 	fmt.Println("Enter numbers")
 
 	if scanner.Scan() {
@@ -81,6 +82,15 @@ func subtract(numArray []float64) float64 {
 	var total float64 = numArray[0]
 	for _, num := range numArray[1:] {
 		total -= num
+	}
+
+	return total
+}
+
+func multiply(numArray []float64) float64 {
+	var total float64 = 1
+	for _, num := range numArray {
+		total *= num
 	}
 
 	return total
