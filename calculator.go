@@ -16,6 +16,7 @@ func main() {
 	fmt.Println("1. Add")
 	fmt.Println("2. Subtract")
 	fmt.Println("3. Multiply")
+	fmt.Println("4. Divide")
 
 	if scanner.Scan() {
 		input := scanner.Text()
@@ -32,6 +33,8 @@ func main() {
 			scan(scanner, subtract)
 		case 3:
 			scan(scanner, multiply)
+		case 4:
+			scan(scanner, divide)
 		}
 	}
 
@@ -91,6 +94,15 @@ func multiply(numArray []float64) float64 {
 	var total float64 = 1
 	for _, num := range numArray {
 		total *= num
+	}
+
+	return total
+}
+
+func divide(numArray []float64) float64 {
+	var total float64 = numArray[0]
+	for _, num := range numArray[1:] {
+		total /= num
 	}
 
 	return total
