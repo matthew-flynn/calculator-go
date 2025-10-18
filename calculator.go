@@ -8,38 +8,77 @@ import (
 	"strings"
 )
 
-func main() {
-	scanner := bufio.NewScanner(os.Stdin)
+type operationMap struct {
+	operation   func([]float64) float64
+	instruction string
+}
 
+var operations = []operationMap{
+	{
+		operation:   add,
+		instruction: "Add",
+	},
+	{
+		operation:   subtract,
+		instruction: "Subtract",
+	},
+	{
+		operation:   multiply,
+		instruction: "Multiply",
+	},
+	{
+		operation:   divide,
+		instruction: "Divide",
+	},
+}
+
+func main() {
 	fmt.Println("Welcome to the Simple Calculator")
+	chooseOperation()
+}
+
+func chooseOperation() {
+	scanner := bufio.NewScanner(os.Stdin)
 	fmt.Println("Choose an operation:")
-	fmt.Println("1. Add")
-	fmt.Println("2. Subtract")
-	fmt.Println("3. Multiply")
-	fmt.Println("4. Divide")
+
+	for i, operation := range operations {
+		fmt.Printf("%d. %s\n", i+1, operation.instruction)
+	}
 
 	if scanner.Scan() {
 		input := scanner.Text()
-		num, err := strconv.ParseInt(input, 10, 64)
+		num, err := strconv.Atoi(input)
 		if err != nil {
-			fmt.Println("Error parsing int:", err)
-			return
+			fmt.Println("Please choose a valid operation")
+			chooseOperation()
 		}
 
-		switch num {
-		case 1:
-			scan(scanner, add)
-		case 2:
-			scan(scanner, subtract)
-		case 3:
-			scan(scanner, multiply)
-		case 4:
-			scan(scanner, divide)
+		operationToGet := num - 1
+
+		if operationToGet <= 0 || operationToGet >= len(operations) {
+			fmt.Println("Please choose a valid operation")
+			chooseOperation()
 		}
+
+		selectedOperation := operations[num-1]
+		scan(scanner, selectedOperation.operation)
 	}
 
 	if err := scanner.Err(); err != nil {
 		fmt.Fprintln(os.Stderr, "Error reading input:", err)
+	}
+
+	chooseOperation()
+}
+
+func scan(scanner *bufio.Scanner, fn func([]float64) float64) {
+	fmt.Println("Enter numbers")
+
+	if scanner.Scan() {
+		input := scanner.Text()
+		numArray := parseInputAsFloats(input)
+		value := fn(numArray)
+		fmt.Println(value)
 	}
 }
 
@@ -59,17 +98,6 @@ func parseInputAsFloats(input string) []float64 {
 	}
 
 	return numArray
-}
-
-func scan(scanner *bufio.Scanner, fn func([]float64) float64) {
-	fmt.Println("Enter numbers")
-
-	if scanner.Scan() {
-		input := scanner.Text()
-		numArray := parseInputAsFloats(input)
-		value := fn(numArray)
-		fmt.Println(value)
-	}
 }
 
 func add(numArray []float64) float64 {
