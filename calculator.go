@@ -55,7 +55,7 @@ func chooseOperation() {
 
 		operationToGet := num - 1
 
-		if operationToGet <= 0 || operationToGet >= len(operations) {
+		if operationToGet < 0 || operationToGet >= len(operations) {
 			fmt.Println("Please choose a valid operation")
 			chooseOperation()
 		}
