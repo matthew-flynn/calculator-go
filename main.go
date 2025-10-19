@@ -6,6 +6,8 @@ import (
 	"os"
 	"strconv"
 	"strings"
+
+	"calculator/arithmetic"
 )
 
 type operationMap struct {
@@ -15,7 +17,7 @@ type operationMap struct {
 
 var operations = []operationMap{
 	{
-		operation:   add,
+		operation:   arithmetic.Add,
 		instruction: "Add",
 	},
 	{
@@ -98,15 +100,6 @@ func parseInputAsFloats(input string) []float64 {
 	}
 
 	return numArray
-}
-
-func add(numArray []float64) float64 {
-	var total float64
-	for _, num := range numArray {
-		total += num
-	}
-
-	return total
 }
 
 func subtract(numArray []float64) float64 {
