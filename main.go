@@ -21,7 +21,7 @@ var operations = []operationMap{
 		instruction: "Add",
 	},
 	{
-		operation:   subtract,
+		operation:   arithmetic.Subtract,
 		instruction: "Subtract",
 	},
 	{
@@ -100,15 +100,6 @@ func parseInputAsFloats(input string) []float64 {
 	}
 
 	return numArray
-}
-
-func subtract(numArray []float64) float64 {
-	var total float64 = numArray[0]
-	for _, num := range numArray[1:] {
-		total -= num
-	}
-
-	return total
 }
 
 func multiply(numArray []float64) float64 {
